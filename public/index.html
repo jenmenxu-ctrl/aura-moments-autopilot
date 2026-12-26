@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left macOS Translucent Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <div class="seg" id="segTabs">
+          <span class="seg-thumb" id="segThumb"></span>
+          <button type="button" class="seg-btn active" data-tab="pending">待发</button>
+          <button type="button" class="seg-btn" data-tab="history">已发</button>
+        </div>
+        <button type="button" class="icon-btn" id="newPostBtn" title="新增朋友圈" aria-label="新增朋友圈">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="8" y1="2.5" x2="8" y2="13.5"/>
+            <line x1="2.5" y1="8" x2="13.5" y2="8"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-scroll" id="sidebarScroll">
+        <div class="sidebar-indicator" id="sidebarIndicator"></div>
+        <div class="list" id="postList"></div>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="pop-wrap">
+          <button type="button" class="schedule-trigger" id="scheduleBtn">
+            <span class="pulse-dot" id="pulseDot"></span>
+            <span id="scheduleLabel">每 2 天 · 20:30</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 4.5L6 7.5L9 4.5"/>
+            </svg>
+          </button>
+
+          <div class="popover hidden" id="schedulePopover">
+            <div class="pop-row">
+              <span>自动提醒</span>
+              <label class="switch">
+                <input type="checkbox" id="autopilotToggle" />
+                <span class="switch-ui"></span>
+              </label>
+            </div>
+            <div class="pop-row">
+              <span>发布节奏</span>
+              <select id="intervalSelect">
+                <option value="1">每天 1 条</option>
+                <option value="2">每 2 天 1 条</option>
+                <option value="3">每 3 天 1 条</option>
+                <option value="7">每周 1 条</option>
+              </select>
+            </div>
+            <div class="pop-row">
+              <span>提醒时间</span>
+              <input type="time" id="preferredTimeInput" value="20:30" />
+            </div>
+            <div class="pop-foot">
+              <span id="nextSlotHint">下次：—</span>
+              <button type="button" class="text-link" id="snoozeBtn">顺延 1 天</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Pure White Apple Gallery Stage -->
+    <main class="stage">
+      <header class="stage-bar">
+        <div class="stage-meta">
+          <span id="pvBrand">AURA</span>
+          <span class="meta-dot">·</span>
+          <span id="pvTime">—</span>
+        </div>
+
+        <!-- Apple Dynamic Pill for Desktop Staging Folder -->
+        <div class="dynamic-pill hidden" id="dynamicPill">
+          <span class="pill-dot"></span>
+          <span id="pillText">桌面「待发朋友圈素材」已就绪</span>
+          <button type="button" class="pill-action" id="pillClearBtn">清空</button>
+        </div>
+
+        <div class="stage-tools" id="stageTools">
+          <button type="button" class="icon-btn" id="editBtn" title="编辑">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11.5 2.5l2 2L5 13H3v-2l8.5-8.5z"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="upBtn" title="上移">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 13V3M3.5 7.5L8 3l4.5 4.5"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn danger" id="delBtn" title="删除">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 4.5h10M6 4.5V3h4v1.5M5 4.5l.6 8.5h4.8l.6-8.5"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="gallery-wrap">
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- Left: Floating Apple 3D Media with Breathing Ambient Aura -->
+          <div class="artwork-stage" id="artworkStage">
+            <div class="ambient-aura" id="ambientAura"></div>
+            <div class="artwork-tilt" id="artworkTilt">
+              <div class="artwork-frame" id="pvMedia"></div>
+              <div class="specular-sheen" id="specularSheen"></div>
+            </div>
+            <button type="button" class="mute-pill hidden" id="muteBtn" title="静音切换">静音</button>
+          </div>
+
+          <!-- Right: Pure Apple Editorial Copy & Dual Pill CTAs -->
+          <div class="editorial-col">
+            <h1 class="editorial-title stagger-1" id="pvTitle">—</h1>
+            <div class="editorial-rule stagger-2"></div>
+            <p class="editorial-copy stagger-3" id="pvText">—</p>
+
+            <div class="editorial-actions stagger-4" id="stageActions">
+              <button type="button" class="apple-cta" id="prepareBtn">
+                <span class="cta-label" id="prepareLabel">准备发布</span>
+              </button>
+              <button type="button" class="apple-secondary" id="markBtn">标为已发并清空</button>
+            </div>
+
+            <div class="editorial-footnote stagger-5" id="stageFoot">
+              点击「准备发布」自动复制文案，并将文件放进桌面「待发朋友圈素材」
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Minimal Apple Sheet Modal -->
+  <div class="modal-bg hidden" id="modalBg">
+    <div class="modal">
+      <div class="modal-top">
+        <h2 id="modalTitle">新增朋友圈</h2>
+        <button type="button" class="icon-btn" id="closeModalBtn">✕</button>
+      </div>
+      <form id="postForm" class="modal-form">
+        <input type="hidden" id="editId" />
+        <div class="two-col">
+          <label>
+            <span>品牌</span>
+            <select id="formBrand">
+              <option value="AURA 香水">AURA 香水</option>
+              <option value="AURA 素白医美">AURA 素白医美</option>
+            </select>
+          </label>
+          <label>
+            <span>标题</span>
+            <input type="text" id="formTitle" placeholder="简短名称" />
+          </label>
+        </div>
+
+        <label>
+          <span>文案</span>
+          <textarea id="formText" rows="4" required placeholder="简洁写清重点即可"></textarea>
+        </label>
+
+        <label>
+          <span>配图或视频</span>
+          <div class="drop-box">
+            <input type="file" id="formFile" accept="image/*,video/mp4,video/quicktime" />
+            <span id="fileLabel">选取图片或 MP4 短视频</span>
+          </div>
+        </label>
+
+        <div class="modal-btns">
+          <button type="button" class="apple-cancel" id="cancelBtn">取消</button>
+          <button type="submit" class="apple-cta sm">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
